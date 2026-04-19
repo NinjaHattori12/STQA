@@ -1,0 +1,84 @@
+Exp 8
+Select the number of students who scored more than 60 in any one subject
+
+
+
+
+# Function to count students scoring more than 60 in at least one subject
+def count_students_above_60(students):
+    """
+    Count the number of students who have scored more than 60 in any one subject.
+    
+    Args:
+        students: List of dictionaries where each dictionary contains
+                  student's name and subject scores
+        
+    Returns:
+        Integer count of students who scored more than 60 in at least one subject
+    """
+    
+    count = 0  # Initialize counter
+    
+    # Loop through each student record
+    for student in students:
+        name = student['name']  # Extract student name
+        
+        # Extract subject-score pairs (excluding 'name' key)
+        subjects = {k: v for k, v in student.items() if k != 'name'}
+        
+        # Check if any subject has marks greater than 60
+        if any(score > 60 for score in subjects.values()):
+            count += 1  # Increment counter
+            
+            # Print subjects where student scored more than 60
+            print(f"{name} scored more than 60 in "
+                  f"{[subj for subj, score in subjects.items() if score > 60]}")
+    
+    return count  # Return final count
+
+
+# Main function to execute the program
+def main():
+    """Main function to test the program."""
+    
+    # List of students with their subject marks
+    students = [
+        {'name': 'Alice', 'Math': 75, 'Science': 50, 'English': 65},
+        {'name': 'Bob', 'Math': 45, 'Science': 55, 'English': 40},
+        {'name': 'Charlie', 'Math': 88, 'Science': 92, 'English': 70},
+        {'name': 'Diana', 'Math': 55, 'Science': 58, 'English': 60},
+        {'name': 'Eve', 'Math': 62, 'Science': 75, 'English': 58},
+        {'name': 'Frank', 'Math': 40, 'Science': 30, 'English': 35},
+        {'name': 'Grace', 'Math': 90, 'Science': 85, 'English': 88},
+    ]
+    
+    # Display all student scores
+    print("Students' Scores:")
+    print("-" * 50)
+    
+    for student in students:
+        name = student['name']  # Get student name
+        
+        # Extract subject scores (excluding name)
+        scores = {k: v for k, v in student.items() if k != 'name'}
+        
+        # Print student name with scores
+        print(f"{name}: {scores}")
+    
+    # Display section header
+    print("\n" + "=" * 50)
+    print("Students who scored more than 60 in any subject:")
+    print("=" * 50)
+    
+    # Call function to count students above 60
+    result = count_students_above_60(students)
+    
+    # Display results
+    print("\n" + "-" * 50)
+    print(f"Total count of students who scored > 60: {result}")
+    print(f"Total students: {len(students)}")
+
+
+# Entry point of the program
+if __name__ == "__main__":
+    main()

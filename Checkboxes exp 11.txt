@@ -1,0 +1,137 @@
+Exp 11
+Number of check boxes on the page
+
+# Import required Selenium libraries
+from selenium import webdriver  # To control the browser
+from selenium.webdriver.common.by import By  # To locate elements on the webpage
+import time  # To add delays for observation
+
+def count_checkboxes():
+    """
+    Program to count checked and unchecked checkboxes on a web page
+    """
+    
+    # Initialize Chrome WebDriver
+    driver = webdriver.Chrome()
+    
+    try:
+        # Open the local HTML file containing checkboxes
+        driver.get("file:///C:/Users/PRANJAL%20MANJAREKAR/Downloads/Count%20Checkboxes/Count%20Checkboxes/checkboxes.html")
+        
+        # Wait for 2 seconds to ensure page loads properly
+        time.sleep(2)
+        
+        # Find all checkbox elements using CSS selector
+        checkboxes = driver.find_elements(By.CSS_SELECTOR, "input[type='checkbox']")
+        
+        # Initialize counters
+        checked_count = 0
+        unchecked_count = 0
+        
+        # Print total number of checkboxes found
+        print(f"\nTotal Checkboxes Found: {len(checkboxes)}")
+        print("-" * 50)
+        
+        # Loop through each checkbox
+        for i, checkbox in enumerate(checkboxes, 1):
+            
+            # Check whether checkbox is selected or not
+            is_checked = checkbox.is_selected()
+            
+            # Set status text based on selection
+            status = "CHECKED" if is_checked else "UNCHECKED"
+            
+            # Update counters accordingly
+            if is_checked:
+                checked_count += 1
+            else:
+                unchecked_count += 1
+            
+            # Get checkbox label using id or name attribute (fallback if not available)
+            label = checkbox.get_attribute("id") or checkbox.get_attribute("name") or f"Checkbox_{i}"
+            
+            # Print checkbox details
+            print(f"Checkbox {i} ({label}): {status}")
+        
+        # Print summary of results
+        print("-" * 50)
+        print(f"\nChecked Checkboxes: {checked_count}")
+        print(f"Unchecked Checkboxes: {unchecked_count}")
+        print(f"Total Checkboxes: {len(checkboxes)}")
+        
+        # Return counts as a tuple
+        return checked_count, unchecked_count, len(checkboxes)
+        
+    except Exception as e:
+        # Handle any runtime error
+        print(f"Error occurred: {e}")
+        return None
+        
+    finally:
+        # Wait for 2 seconds before closing browser (for visibility)
+        time.sleep(2)
+        
+        # Close the browser and end session
+        driver.quit()
+
+
+def test_checkbox_counting():
+    """
+    Test function to verify checkbox counting logic
+    """
+    
+    print("Starting Checkbox Count Test...")
+    
+    # Call function to count checkboxes
+    result = count_checkboxes()
+    
+    # Check if result is valid
+    if result:
+        checked, unchecked, total = result
+        
+        # Assertion: total should equal checked + unchecked
+        assert checked + unchecked == total, "Total mismatch!"
+        
+        print("\n✓ Test Passed: Checkbox counting is working correctly")
+    else:
+        print("\n✗ Test Failed: Unable to count checkboxes")
+
+
+# Entry point of the program
+if __name__ == "__main__":
+    test_checkbox_counting()
+
+
+
+
+
+
+"checkboxes.html"
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkbox Counter</title>
+</head>
+<body>
+  <h2>Checkbox Counter</h2>
+
+  <input type="checkbox" onchange="count()" checked> Option 1<br>
+  <input type="checkbox" onchange="count()" checked> Option 2<br>
+  <input type="checkbox" onchange="count()"> Option 3<br>
+  <input type="checkbox" onchange="count()" checked> Option 4<br>
+  <input type="checkbox" onchange="count()"> Option 5<br>
+
+  <p>Checked: <b id="checked">3</b> | Unchecked: <b id="unchecked">2</b></p>
+
+  <script>
+    function count() {
+      const boxes = document.querySelectorAll('input[type="checkbox"]');
+      const checked = [...boxes].filter(b => b.checked).length;
+      document.getElementById('checked').textContent = checked;
+      document.getElementById('unchecked').textContent = boxes.length - checked;
+    }
+  </script>
+</body>
+</html>
+

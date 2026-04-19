@@ -1,0 +1,154 @@
+Exp 9
+Count objects
+chromedriver required
+
+
+
+# Import required Selenium libraries
+from selenium import webdriver  # To control the browser
+from selenium.webdriver.common.by import By  # To locate elements
+from selenium.webdriver.support.ui import WebDriverWait  # To wait for elements to load
+from selenium.webdriver.support import expected_conditions as EC  # Conditions for waiting
+import time  # To add delay if needed
+
+# Initialize Chrome WebDriver (make sure ChromeDriver is installed and in PATH)
+driver = webdriver.Chrome()
+
+try:
+    # Open the local HTML file in the browser
+    driver.get("file:///C:/Users/PRANJAL%20MANJAREKAR/Desktop/stql/Experiment%209/verify_objects.html")
+    
+    # Wait until all elements in the page are loaded (using '*' to select all tags)
+    WebDriverWait(driver, 10).until(
+        EC.presence_of_all_elements_located((By.TAG_NAME, "*"))
+    )
+    
+    # Find all elements present on the web page
+    all_elements = driver.find_elements(By.TAG_NAME, "*")
+    
+    # Calculate total number of objects (elements)
+    total_objects = len(all_elements)
+    
+    # Print total object count
+    print(f"Total number of objects on the page: {total_objects}")
+    
+    # Display heading for object type count
+    print("\n--- Objects Count by Type ---")
+    
+    # List of HTML tags (object types) to count
+    object_types = ["div", "p", "span", "img", "a", "button", "input", "form"]
+    
+    # Loop through each object type and count occurrences
+    for obj_type in object_types:
+        elements = driver.find_elements(By.TAG_NAME, obj_type)  # Find elements of this type
+        count = len(elements)  # Count elements
+        
+        # Print only if at least one element is present
+        if count > 0:
+            print(f"{obj_type.upper()}: {count}")
+    
+    # Wait for 2 seconds before closing browser (just for viewing output)
+    time.sleep(2)
+    
+except Exception as e:
+    # Handle any runtime errors
+    print(f"Error occurred: {str(e)}")
+
+finally:
+    # Close the browser and end the session
+    driver.quit()
+
+
+
+
+
+"verify_objects.html"
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Object Counter - Verification Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+    h1 { color: #333; }
+    table { border-collapse: collapse; margin: 20px 0; }
+    td, th { border: 1px solid #ccc; padding: 8px 16px; text-align: center; }
+    th { background: #ddd; }
+    #cnt-all { color: crimson; font-weight: bold; }
+    button { margin: 4px; padding: 6px 14px; cursor: pointer; }
+    img { width: 80px; height: 50px; margin: 4px; }
+  </style>
+</head>
+<body>
+
+  <h1>Object Counter Verification Page</h1>
+  <p>Open this page with <strong>count_objects.py</strong> to verify Selenium element counts.</p>
+
+  <!-- Element count table -->
+  <h2>Live Element Counts</h2>
+  <table>
+    <tr><th>Tag</th><th>Count</th></tr>
+    <tr><td>All (*)</td><td id="cnt-all">-</td></tr>
+    <tr><td>DIV</td><td id="cnt-div">-</td></tr>
+    <tr><td>P</td><td id="cnt-p">-</td></tr>
+    <tr><td>SPAN</td><td id="cnt-span">-</td></tr>
+    <tr><td>IMG</td><td id="cnt-img">-</td></tr>
+    <tr><td>A</td><td id="cnt-a">-</td></tr>
+    <tr><td>BUTTON</td><td id="cnt-button">-</td></tr>
+    <tr><td>INPUT</td><td id="cnt-input">-</td></tr>
+    <tr><td>FORM</td><td id="cnt-form">-</td></tr>
+  </table>
+  <button onclick="countAll()">Refresh Counts</button>
+
+  <!-- Sample DIVs -->
+  <div>DIV Sample 1</div>
+  <div>DIV Sample 2</div>
+  <div>DIV Sample 3</div>
+
+  <!-- Sample Paragraphs -->
+  <p>Paragraph 1 - Selenium automates browsers.</p>
+  <p>Paragraph 2 - find_elements returns a list of DOM elements.</p>
+  <p>Paragraph 3 - This page is used for object count verification.</p>
+
+  <!-- Sample SPANs -->
+  <span>Span 1</span>
+  <span>Span 2</span>
+  <span>Span 3</span>
+
+  <!-- Sample Images -->
+  <img src="https://picsum.photos/seed/a/80/50" alt="img1" />
+  <img src="https://picsum.photos/seed/b/80/50" alt="img2" />
+  <img src="https://picsum.photos/seed/c/80/50" alt="img3" />
+
+  <!-- Sample Links -->
+  <a href="https://selenium.dev" target="_blank" rel="noopener">Selenium Docs</a>
+  <a href="https://python.org" target="_blank" rel="noopener">Python.org</a>
+  <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+
+  <!-- Sample Buttons -->
+  <button>Button 1</button>
+  <button>Button 2</button>
+  <button>Button 3</button>
+
+  <!-- Sample Form & Inputs -->
+  <form onsubmit="return false;">
+    <input type="text"     placeholder="Name" /><br />
+    <input type="email"    placeholder="Email" /><br />
+    <input type="password" placeholder="Password" /><br />
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function countAll() {
+      ['div','p','span','img','a','button','input','form'].forEach(tag => {
+        document.getElementById('cnt-' + tag).textContent = document.querySelectorAll(tag).length;
+      });
+      document.getElementById('cnt-all').textContent = document.querySelectorAll('*').length;
+    }
+    window.onload = countAll;
+  </script>
+
+</body>
+</html>

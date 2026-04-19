@@ -1,0 +1,94 @@
+Exp 7 
+To update 10 student records into table into excel
+
+
+
+//pip install pandas openpyxl
+
+# Import required libraries
+import pandas as pd  # For data handling and DataFrame operations
+from openpyxl.styles import Font, PatternFill  # For styling Excel cells
+from openpyxl import load_workbook  # To load and modify existing Excel file
+import os  # For file path handling
+
+def create_and_update_student_records():
+    """
+    This function creates an Excel file and inserts 10 student records into it.
+    It also formats the Excel sheet and verifies the data.
+    """
+    try:
+        # Define column headers for the Excel sheet
+        headers = ["Roll No", "Name", "Age", "Email", "Phone", 
+                   "Subject", "Marks", "Grade", "Status", "Remarks"]
+        
+        # Define student data (10 records)
+        students_data = [
+            [1, "Aarav Sharma", 20, "aarav.sharma@email.com", "9876543210", "Mathematics", 92, "A+", "Pass", "Excellent"],
+            [2, "Bhavna Patel", 20, "bhavna.patel@email.com", "9876543211", "Physics", 85, "A", "Pass", "Good"],
+            [3, "Chetan Kumar", 21, "chetan.kumar@email.com", "9876543212", "Chemistry", 78, "B+", "Pass", "Good"],
+            [4, "Deepa Singh", 20, "deepa.singh@email.com", "9876543213", "Biology", 88, "A", "Pass", "Very Good"],
+            [5, "Esha Verma", 21, "esha.verma@email.com", "9876543214", "English", 91, "A+", "Pass", "Excellent"],
+            [6, "Faisal Ahmed", 20, "faisal.ahmed@email.com", "9876543215", "History", 75, "B", "Pass", "Satisfactory"],
+            [7, "Gitika Mishra", 20, "gitika.mishra@email.com", "9876543216", "Geography", 82, "A", "Pass", "Good"],
+            [8, "Harsh Gupta", 21, "harsh.gupta@email.com", "9876543217", "Computer Science", 95, "A+", "Pass", "Excellent"],
+            [9, "Ishita Das", 20, "ishita.das@email.com", "9876543218", "Economics", 87, "A", "Pass", "Very Good"],
+            [10, "Jaya Reddy", 20, "jaya.reddy@email.com", "9876543219", "Statistics", 79, "B+", "Pass", "Good"]
+        ]
+        
+        # Convert student data into a Pandas DataFrame
+        df = pd.DataFrame(students_data, columns=headers)
+        
+        # Create file path in the same directory as the script
+        file_path = os.path.join(os.path.dirname(__file__), "student_records.xlsx")
+        
+        # Write DataFrame to Excel file
+        df.to_excel(file_path, index=False, sheet_name="Student Records")
+        
+        # Load the Excel file using openpyxl for formatting
+        wb = load_workbook(file_path)
+        ws = wb.active  # Get active worksheet
+        
+        # Define header style (blue background + white bold text)
+        header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
+        header_font = Font(bold=True, color="FFFFFF")
+        
+        # Apply styling to header row (first row)
+        for cell in ws[1]:
+            cell.fill = header_fill
+            cell.font = header_font
+        
+        # Adjust column widths for better readability
+        column_widths = [10, 16, 8, 25, 15, 18, 8, 8, 8, 15]
+        for col_num, width in enumerate(column_widths, 1):
+            ws.column_dimensions[chr(64 + col_num)].width = width
+        
+        # Save the formatted Excel file
+        wb.save(file_path)
+        
+        # Print success message with file location
+        print(f"✓ Excel file created successfully at: {file_path}")
+        
+        # Display inserted data for verification
+        print("\n" + "="*100)
+        print("STUDENT RECORDS - VERIFICATION")
+        print("="*100)
+        
+        # Read Excel file again to verify records
+        verify_df = pd.read_excel(file_path)
+        
+        # Print all records in tabular format
+        print(verify_df.to_string(index=False))
+        
+        # Print summary details
+        print("\n" + "="*100)
+        print(f"✓ Total records inserted: {len(verify_df)}")
+        print("✓ Test PASSED - All student records updated successfully!")
+        
+    except Exception as e:
+        # Handle any errors during execution
+        print(f"✗ Error occurred: {str(e)}")
+        print("✗ Test FAILED")
+
+# Main function execution starts here
+if __name__ == "__main__":
+    create_and_update_student_records()

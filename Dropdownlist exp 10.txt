@@ -1,0 +1,113 @@
+Exp 10
+Number of list items dropdown list
+
+
+
+
+# Import required Selenium libraries
+from selenium import webdriver  # To control the browser
+from selenium.webdriver.common.by import By  # To locate elements on the page
+from selenium.webdriver.support.ui import Select, WebDriverWait  # For dropdown handling and waits
+from selenium.webdriver.support import expected_conditions as EC  # Conditions for explicit wait
+import time  # To add delay if needed
+
+# Initialize Chrome WebDriver (ensure ChromeDriver is installed)
+driver = webdriver.Chrome()
+
+try:
+    # Open the local HTML file in the browser
+    driver.get("file:///C:/Users/PRANJAL%20MANJAREKAR/Desktop/stql/Experiment%2010/index1.html")
+    
+    # Create an explicit wait object (wait up to 10 seconds)
+    wait = WebDriverWait(driver, 10)
+
+    # =========================
+    # ✅ PASS CASE VALIDATION
+    # =========================
+    
+    # Wait until PASS dropdown element is present in DOM
+    dropdown_pass = wait.until(
+        EC.presence_of_element_located((By.ID, "dropdown-pass"))
+    )
+    
+    # Create Select object to interact with dropdown
+    select_pass = Select(dropdown_pass)
+    
+    # Count number of options in PASS dropdown
+    pass_count = len(select_pass.options)
+
+    # Print count of PASS dropdown items
+    print(f"PASS Dropdown Items: {pass_count}")
+    
+    # Assertion: PASS dropdown should contain at least one item
+    assert pass_count > 0, "FAIL: No items in PASS dropdown"
+
+    # =========================
+    # ❌ FAIL CASE VALIDATION
+    # =========================
+    
+    # Wait until FAIL dropdown element is present
+    dropdown_fail = wait.until(
+        EC.presence_of_element_located((By.ID, "dropdown-fail"))
+    )
+    
+    # Create Select object for FAIL dropdown
+    select_fail = Select(dropdown_fail)
+    
+    # Count number of options in FAIL dropdown
+    fail_count = len(select_fail.options)
+
+    # Print count of FAIL dropdown items
+    print(f"FAIL Dropdown Items: {fail_count}")
+    
+    # Assertion: FAIL dropdown should have zero items
+    assert fail_count == 0, "FAIL: Items found in FAIL dropdown"
+
+    # If both assertions pass
+    print("\n✓ Experiment 2 PASSED completely")
+
+    # Wait for 2 seconds before closing browser (for observation)
+    time.sleep(2)
+
+except Exception as e:
+    # Handle any exception during execution
+    print(f"✗ Test failed: {str(e)}")
+
+finally:
+    # Close the browser and end the session
+    driver.quit()
+
+
+
+
+
+"index.html"
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>List Item Count</title>
+</head>
+<body>
+  <label>Pass Dropdown:</label>
+  <select id="dropdown-pass">
+    <option>Apple</option>
+    <option>Banana</option>
+    <option>Cherry</option>
+    <option>Mango</option>
+  </select>
+  <br><br>
+
+  <label>Fail Dropdown (empty):</label>
+  <select id="dropdown-fail"></select>
+  <br><br>
+
+  <button onclick="document.getElementById('result').innerText = 'Pass Items: ' + document.getElementById('dropdown-pass').length + ' | Fail Items: ' + document.getElementById('dropdown-fail').length">
+    Get Count
+  </button>
+  <p id="result"></p>
+</body>
+</html>
+
+
